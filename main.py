@@ -1,15 +1,10 @@
 import math
 
-# =========================
-# OUTPUT SECTION (INPUT)
-# =========================
 x = list(map(float, input("Enter x values: ").split()))
 y = list(map(float, input("Enter y values: ").split()))
 n = len(x)
 
-# =========================
 # COMMON SUMS
-# =========================
 sx = sy = sx2 = sxy = 0
 for i in range(n):
     sx += x[i]
@@ -17,9 +12,7 @@ for i in range(n):
     sx2 += x[i]**2
     sxy += x[i]*y[i]
 
-# ==================================================
-# 1) Linear model: ŷ = A x + B
-# ==================================================
+#Linear model: ŷ = A x + B
 A1 = (n*sxy - sx*sy) / (n*sx2 - sx**2)
 B1 = (sy - A1*sx) / n
 
@@ -37,9 +30,7 @@ print("E = y − ŷ")
 print(f"SSE = Σ(E²) = {SSE1:.6f}")
 print(f"R = √(Σ(y² − ŷ²)) = {R1:.6f}")
 
-# ==================================================
-# 2) Quadratic model: y = a x² + b x + c
-# ==================================================
+#Quadratic model: y = a x² + b x + c
 sx3 = sx4 = sx2y = 0
 for i in range(n):
     sx3 += x[i]**3
@@ -88,9 +79,7 @@ print("E = y − ŷ")
 print(f"SSE = Σ(E²) = {SSE2:.6f}")
 print(f"R = √(Σ(y² − ŷ²)) = {R2:.6f}")
 
-# ==================================================
-# 3) Power model: y = a^(b x)
-# ==================================================
+#Power model: y = a^(b x)
 syL = sxyL = 0
 for i in range(n):
     syL += math.log(y[i])
@@ -114,9 +103,7 @@ print("E = y − ŷ")
 print(f"SSE = Σ(E²) = {SSE3:.6f}")
 print(f"R = √(Σ(y² − ŷ²)) = {R3:.6f}")
 
-# ==================================================
-# 4) Logarithmic model: y = a log(bx)
-# ==================================================
+#logarithmic model: y = a log(bx)
 sxL = sx2L = sxyL2 = 0
 for i in range(n):
     lx = math.log(x[i])
@@ -141,9 +128,7 @@ print("E = y − ŷ")
 print(f"SSE = Σ(E²) = {SSE4:.6f}")
 print(f"R = √(Σ(y² − ŷ²)) = {R4:.6f}")
 
-# ==================================================
-# 5) Exponential model: y = a e^(b x)
-# ==================================================
+#Exponential model: y = a e^(b x)
 b5 = (n*sxyL - sx*syL) / (n*sx2 - sx**2)
 A5 = (syL - b5*sx) / n
 a5 = math.exp(A5)
@@ -162,9 +147,7 @@ print("E = y − ŷ")
 print(f"SSE = Σ(E²) = {SSE5:.6f}")
 print(f"R = √(Σ(y² − ŷ²)) = {R5:.6f}")
 
-# ==================================================
 # BEST OPTION
-# ==================================================
 SSEs = [SSE1, SSE2, SSE3, SSE4, SSE5]
 names = ["Linear", "Quadratic", "Power", "Logarithmic", "Exponential"]
 
